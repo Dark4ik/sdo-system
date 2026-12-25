@@ -1,0 +1,26 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: sdo_postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: sdo_db
+      POSTGRES_USER: sdo_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - sdo_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdo_user -d sdo_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sdo_postgres_data:
