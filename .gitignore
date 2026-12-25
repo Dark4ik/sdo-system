@@ -1,0 +1,31 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Generated data
+data/documents/*
+data/extracted_cache/*
+data/index/*
+
+# Keep empty data directories
+!data/documents/.gitkeep
+!data/extracted_cache/.gitkeep
+!data/index/.gitkeep
